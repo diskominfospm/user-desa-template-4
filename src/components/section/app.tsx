@@ -125,17 +125,17 @@ function MobileBarItem({ item, onClick, isLast }: { item: ServiceItem; onClick?:
 
   if (hasChildren) {
     return (
-      <button type="button" onClick={() => onClick?.(item)} className="focus:outline-none">
+      <button type="button" onClick={() => onClick?.(item)} className="focus:outline-none flex-shrink-0">
         {content}
       </button>
     );
   }
 
   if (item.link?.startsWith('http')) {
-    return <a href={item.link} target="_blank" rel="noopener noreferrer">{content}</a>;
+    return <a href={item.link} target="_blank" rel="noopener noreferrer" className="flex-shrink-0">{content}</a>;
   }
 
-  return <Link href={item.link || '/'}>{content}</Link>;
+  return <Link href={item.link || '/'} className="flex-shrink-0">{content}</Link>;
 }
 
 // ─── Modal child card (re-uses desktop style) ───
@@ -169,7 +169,7 @@ function ModalChildCard({ item, index = 0 }: { item: ChildServiceItem; index?: n
       variants={cardVariants}
       initial="hidden"
       animate="visible"
-      className="w-full"
+      className="w-full max-w-[180px] mx-auto"
     >
       {children}
     </motion.div>
@@ -177,12 +177,12 @@ function ModalChildCard({ item, index = 0 }: { item: ChildServiceItem; index?: n
 
   if (item.link?.startsWith('http')) {
     return wrapper(
-      <a href={item.link} target="_blank" rel="noopener noreferrer" className="w-full">{cardContent}</a>
+      <a href={item.link} target="_blank" rel="noopener noreferrer" className="w-full flex justify-center">{cardContent}</a>
     );
   }
 
   return wrapper(
-    <Link href={item.link || '/'} className="w-full">{cardContent}</Link>
+    <Link href={item.link || '/'} className="w-full flex justify-center">{cardContent}</Link>
   );
 }
 
@@ -266,7 +266,7 @@ export default function App() {
             style={{ WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             className="flex fixed bottom-4 left-4 right-4 sm:left-10 sm:right-10 md:hidden overflow-x-auto py-1.5 bg-[#850000] rounded-full items-center z-20 shadow-lg"
           >
-            <div className="flex flex-row items-center justify-start xs:justify-center min-w-full w-fit px-6 gap-2">
+            <div className="flex flex-row items-center justify-center min-w-full w-fit px-6 gap-2">
               {showSkeleton ? (
                 <div className="flex justify-center w-full animate-pulse space-x-2 py-1">
                   {Array.from({ length: 4 }).map((_, i) => (
@@ -342,7 +342,11 @@ export default function App() {
           </div>
         </ModalHeader>
         <ModalBody>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className={
+            selectedService?.child?.length === 1
+              ? "flex justify-center"
+              : "grid grid-cols-2 sm:grid-cols-3 gap-3 justify-center justify-items-center"
+          }>
             <AnimatePresence>
               {selectedService?.child?.map((child, i) => (
                 <ModalChildCard key={child.id ?? child.title} item={child} index={i} />
