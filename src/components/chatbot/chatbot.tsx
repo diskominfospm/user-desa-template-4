@@ -10,11 +10,11 @@ const BubbleChat = dynamic(() => import('flowise-embed-react').then(mod => mod.B
 const Chatbot = () => {
     const { chatbotId, chatbotUrl } = useChatbotSettings();
 
-  return (
-     <BubbleChat
+    return (
+        <BubbleChat
             chatflowid={chatbotId}
             apiHost={chatbotUrl}
-            theme={{    
+            theme={{
                 button: {
                     backgroundColor: '#3B81F6',
                     right: 20,
@@ -100,7 +100,7 @@ const Chatbot = () => {
                 }
             }}
         />
-  )
+    )
 }
 
 export default Chatbot
