@@ -6,7 +6,7 @@ import Image from "next/image";
 import Infografis from "../section/infografis";
 import Link from "next/link";
 import Refetch from "../shared/refetch";
-
+import { truncateWords } from "@/lib/utils";
 
 export default function AsideContent({ children }: { children: React.ReactNode}) {
 
@@ -49,32 +49,37 @@ export default function AsideContent({ children }: { children: React.ReactNode})
                       <Refetch  refetch={refetch} />
                     </div>
                 ) : (
-                  articles?.pages[0].data.map((article) => (
-                    <Link key={article.id} href={`/article/${article.slug}`}>
-                      <li className="flex py-1 border-b border-gray-100 last:border-0 group">
-                        <div className="mr-3 flex-shrink-0 w-24 h-16 sm:w-28 sm:h-20 aspect-[3/2]">
-                          <Image
-                            className="w-full h-full rounded object-cover"
-                            src={article.thumbnail || "/placeholder.svg?height=80&width=120"}
-                            alt={article.title}
-                            width={120}
-                            height={80}
-                            priority
-                          />
-                        </div>
-                        <div className="flex flex-col justify-between flex-grow">
-                          <h5 className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 sm:line-clamp-3 group-hover:text-gray-600 transition-colors">
-                            {article.title}
-                          </h5>
-                          <div className="flex items-center mt-1 text-xs">
-                            <span className="text-red-600 font-medium">{article.category.name}</span>
-                            <span className="mx-1 text-gray-400">•</span>
-                            <span className="text-gray-400">{article.published_at}</span>
+                  articles?.pages[0].data.map((article) => {
+                    const rawCategory = article.category?.name || "Berita";
+                    const categoryText = truncateWords(rawCategory, 2);
+
+                    return (
+                      <Link key={article.id} href={`/article/${article.slug}`}>
+                        <li className="flex py-1 border-b border-gray-100 last:border-0 group">
+                          <div className="mr-3 flex-shrink-0 w-24 h-16 sm:w-28 sm:h-20 aspect-[3/2]">
+                            <Image
+                              className="w-full h-full rounded object-cover"
+                              src={article.thumbnail || "/placeholder.svg?height=80&width=120"}
+                              alt={article.title}
+                              width={120}
+                              height={80}
+                              priority
+                            />
                           </div>
-                        </div>
-                      </li>
-                    </Link>
-                  ))
+                          <div className="flex flex-col justify-between flex-grow min-w-0">
+                            <h5 className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 sm:line-clamp-3 group-hover:text-gray-600 transition-colors" title={article.title}>
+                              {article.title}
+                            </h5>
+                            <div className="flex flex-wrap items-center mt-1 text-xs gap-x-1.5 gap-y-0.5 min-w-0">
+                              <span className="text-red-600 font-medium shrink-0" title={rawCategory}>{categoryText}</span>
+                              <span className="text-gray-400 shrink-0">•</span>
+                              <span className="text-gray-400 shrink-0">{article.published_at}</span>
+                            </div>
+                          </div>
+                        </li>
+                      </Link>
+                    );
+                  })
                 )
                }
             </ul>

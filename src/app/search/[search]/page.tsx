@@ -188,7 +188,7 @@ function SearchResultRow({ item }: { item: SearchResultItem }) {
         <div className="p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 group cursor-pointer">
             <div className="flex items-center gap-2.5 mb-2">
                 <TypeBadge type={item.type} />
-                <h3 className="text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                <h3 title={item.title} className="text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
                     {item.title}
                 </h3>
             </div>

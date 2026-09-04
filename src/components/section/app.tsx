@@ -60,7 +60,7 @@ function DesktopServiceCard({ item, onClick, index = 0 }: { item: ServiceItem; o
       </div>
 
       {/* Title */}
-      <span className="text-sm font-bold text-[#2B2024] dark:text-gray-200 text-center line-clamp-2 leading-tight max-w-[150px] tracking-tight">
+      <span title={item.title} className="text-sm font-bold text-[#2B2024] dark:text-gray-200 text-center line-clamp-2 leading-tight max-w-[150px] tracking-tight">
         {item.title}
       </span>
 
@@ -117,7 +117,7 @@ function MobileBarItem({ item, onClick, isLast }: { item: ServiceItem; onClick?:
           <IconComponent className="w-4 h-4 text-white group-hover:text-white/80 transition-colors" />
         )}
       </div>
-      <span className="text-[10px] font-light text-white text-center line-clamp-1 leading-tight max-w-[52px]">
+      <span title={item.title} className="text-[10px] font-light text-white text-center line-clamp-1 leading-tight max-w-[52px]">
         {item.title}
       </span>
     </div>
@@ -152,7 +152,7 @@ function ModalChildCard({ item, index = 0 }: { item: ChildServiceItem; index?: n
           <IconComponent className="w-6 h-6 text-[#2B2024] dark:text-gray-300 group-hover:text-[#850000] transition-colors" />
         )}
       </div>
-      <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 text-center line-clamp-2 leading-tight max-w-[120px]">
+      <span title={item.title} className="text-xs font-semibold text-gray-800 dark:text-gray-200 text-center line-clamp-2 leading-tight max-w-[120px]">
         {item.title}
       </span>
       {item.description && (
@@ -251,7 +251,7 @@ export default function App() {
                 transition={{ duration: 0.35 }}
                 className="flex flex-col items-center gap-1"
               >
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-[#2B2024] dark:text-white text-center line-clamp-2 max-w-3xl">
+                <h2 title={appSetting?.value?.title} className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-[#2B2024] dark:text-white text-center line-clamp-2 max-w-3xl">
                   {appSetting?.value?.title ?? "[Judul layanan belum diatur]"}
                 </h2>
                 <p className="text-sm md:text-base lg:text-lg font-medium text-gray-500 dark:text-gray-400 text-center line-clamp-2 max-w-2xl">
@@ -330,7 +330,7 @@ export default function App() {
               })()
             )}
             <div className="min-w-0 flex-1">
-              <span className="text-lg font-bold text-[#2B2024] dark:text-white line-clamp-1">
+              <span title={selectedService?.title} className="text-lg font-bold text-[#2B2024] dark:text-white line-clamp-1">
                 {selectedService?.title}
               </span>
               {selectedService?.description && (

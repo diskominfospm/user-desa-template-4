@@ -128,7 +128,7 @@ useEffect(() => {
                                                     <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
                                                     <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-6 md:py-8 md:pl-8 w-full md:w-5/6">
-                                                        <h5 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-tight group-hover:text-white/70 line-clamp-2 transition-colors">
+                                                        <h5 title={card.title} className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-tight group-hover:text-white/70 line-clamp-2 transition-colors">
                                                             {card.title}
                                                         </h5>
 

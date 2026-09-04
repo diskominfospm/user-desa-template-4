@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { BiRightArrow } from 'react-icons/bi';
+import { truncateWords } from '@/lib/utils';
 
 interface Props {
   thumbnail: string;
@@ -24,6 +25,9 @@ export default function EnterpriseCard({
   published_at,
   description,
 }: Props) {
+  const rawCategory = category_name || "UMKM";
+  const categoryText = truncateWords(rawCategory, 2);
+
   return (
       <div className="group hover:scale-100 focus:scale-100 transition duration-300 ease-in-out hover:shadow-lg rounded-lg bg-gray-50">
         <div className="relative overflow-hidden rounded-lg w-full h-60 group shadow-md group-hover:shadow-lg transition-shadow duration-300 ease-in-out">
@@ -44,16 +48,16 @@ export default function EnterpriseCard({
           )}
         </div>
         <div className="p-4 dark:bg-gray-800 rounded-b-lg">
-          <div className="flex flex-row items-center my-2 gap-2">
-            <span className="text-sm font-semibold uppercase text-gray-500 dark:text-gray-400">
-              {category_name}
+          <div className="flex flex-wrap items-center my-2 gap-x-2 gap-y-1 min-w-0">
+            <span className="text-sm font-semibold uppercase text-gray-500 dark:text-gray-400 shrink-0" title={rawCategory}>
+              {categoryText}
             </span>
-            <div className="w-px h-4 bg-gray-300 dark:bg-gray-600" />
-            <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
+            <div className="w-px h-3.5 bg-gray-300 dark:bg-gray-600 shrink-0" />
+            <span className="text-xs font-medium text-gray-600 dark:text-gray-300 shrink-0">
               {published_at}
             </span>
           </div>
-          <h5 className="my-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2">
+          <h5 className="my-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2" title={title}>
             {title}
           </h5>
           <p className="mb-3 text-sm leading-6 text-gray-600 dark:text-gray-400 line-clamp-3">

@@ -67,8 +67,17 @@ export default function ArticleDetailClient({ initialData }: { initialData: Arti
           <h5 className="text-3xl md:text-4xl text-start font-bold tracking-tight text-gray-900 dark:text-white">
             {article?.title}
           </h5>
-          <span className="self-start align-baseline text-base font-semibold text-black">{article?.user?.name}</span>
-          <span className="self-start align-baseline text-sm font-medium text-gray-600">{article?.published_at}</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-gray-600 my-1 min-w-0">
+            {article?.user?.name && (
+              <span className="font-semibold text-black shrink-0">{article.user.name}</span>
+            )}
+            {article?.user?.name && article?.published_at && (
+              <span className="text-gray-300 select-none shrink-0">•</span>
+            )}
+            {article?.published_at && (
+              <span className="font-medium text-gray-600 shrink-0">{article.published_at}</span>
+            )}
+          </div>
           <div className="relative w-full group mb-6 aspect-[16/9]">
             {article?.thumbnail && (
               <Image

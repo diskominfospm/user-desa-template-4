@@ -74,7 +74,7 @@ const Structure = () => {
                                 <div className="absolute w-full h-64 bg-gradient-to-br from-transparent to-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out" />
                             </div>
                             <div className="p-4">
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight line-clamp-1">
+                                <h3 title={official.name} className="text-xl font-bold text-gray-900 dark:text-white tracking-tight line-clamp-1">
                                 {official.name}
                                 </h3>
                                 <p className="text-base font-medium text-blue-600 dark:text-blue-300 mt-1">
