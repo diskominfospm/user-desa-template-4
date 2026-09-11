@@ -8,6 +8,7 @@ import { formatMetadata } from "@/services/utils/generate-seo";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { validateAndRedirect } from "@/services/utils/shouldRedirect";
+import { getEnv } from "@/lib/get-runtime-env";
 
 function findMenuItemByPath(
   items: MenuWithContent,
@@ -39,8 +40,9 @@ interface DynamicPageProps {
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: PageProps ): Promise<Metadata> {
   const unwrappedParams = await params;
-  const { data: menu } = await SettingService.getSetting(`menu-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
-  const logoResponse = await SettingService.getSetting (`logo-${process.env.NEXT_PUBLIC_VILLAGE_ID}`)
+  const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+  const { data: menu } = await SettingService.getSetting(`menu-${villageId}`, {});
+  const logoResponse = await SettingService.getSetting (`logo-${villageId}`)
   const path = Array.isArray(unwrappedParams.slug) ? unwrappedParams.slug : [];
   const menuItem = Array.isArray(menu?.value) ? findMenuItemByPath(menu.value, path) : null;
   try {
@@ -61,8 +63,9 @@ export default async function DynamicPage({ params }: DynamicPageProps & PagePro
   const unwrappedParams = await params;
     const path = Array.isArray(unwrappedParams.slug) ? unwrappedParams.slug : [];
       try {
+    const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
     const { data: menu } = await SettingService.getSetting(
-      `menu-${process.env.NEXT_PUBLIC_VILLAGE_ID}`,
+      `menu-${villageId}`,
       {}
     );
 

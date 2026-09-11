@@ -2,10 +2,12 @@
 import Link from "next/link";
 import useSetting from "@/hooks/settings/useSettings";
 import Refetch from "../shared/refetch";
+import { getEnv } from "@/lib/get-runtime-env";
 
 const Tour = () => {
 
-    const { data, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError:isSettingError } = useSetting(`tour-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+    const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+    const { data, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError:isSettingError } = useSetting(`tour-${villageId}`, {});
       const backgroundStyle = data?.value?.imageUrl 
         ? { backgroundImage: `url(${data.value.imageUrl})` }
         : { backgroundImage: `url(/images/unavailable-image.png)`};

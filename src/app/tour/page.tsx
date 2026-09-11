@@ -9,6 +9,7 @@ import Refetch from "@/components/shared/refetch";
 import useSetting from "@/hooks/settings/useSettings";
 import { useRouter } from "next/navigation";
 import useFeatureFlags from "@/hooks/settings/useFeatureFlags";
+import { getEnv } from "@/lib/get-runtime-env";
 
 
 export default function Home() {
@@ -16,7 +17,8 @@ const router = useRouter();
 const { isSectionEnabled, isLoading: isFeaturesLoading } = useFeatureFlags();
 const [search, setSearch] = useState('');
 
-const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`tour-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`tour-${villageId}`, {});
 const { data, isLoading, isFetching, hasNextPage, fetchNextPage, refetch, isError } = useTour({"search": search, 'page_size': 6});
 const allTour = data?.pages?.flatMap(page => page?.data) || [];
 

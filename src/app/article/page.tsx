@@ -7,6 +7,7 @@ import SelectCategory from "@/components/shared/form/selectCategory";
 import useSetting from "@/hooks/settings/useSettings";
 import Refetch from "@/components/shared/refetch";
 import CustomDatePicker from "@/components/shared/DatePicker";
+import { getEnv } from "@/lib/get-runtime-env";
 
 
 export default function Home() {
@@ -18,7 +19,8 @@ const [dateRange, setRangeDate] = useState('');
       setSearch(e.target.value);
   };
 
-const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`article-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`article-${villageId}`, {});
 const { data: articles, isLoading, isFetching, hasNextPage, fetchNextPage, refetch, isError } = useArticle({"search": search, "page_size": 6, "date": dateRange, 'order': 'desc', 'by':'published_at'}, categoryId);
 const allArticles = articles?.pages.flatMap(page => page?.data) || [];
 

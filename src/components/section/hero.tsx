@@ -3,9 +3,11 @@ import Image from "next/image";
 import Refetch from "../shared/refetch";
 import useSetting from "@/hooks/settings/useSettings";
 import { motion } from "framer-motion";
+import { getEnv } from "@/lib/get-runtime-env";
 
 export default function Hero() {
-  const { data, isLoading, isFetching, refetch, isError } = useSetting(`hero-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+  const { data, isLoading, isFetching, refetch, isError } = useSetting(`hero-${villageId}`, {});
 
   const src = data?.value?.videoUrl || data?.value?.imageUrl || '/images/not-fuound-image.jpg';
   const isVideo = src.match(/\.(mp4|webm|ogg)$/i);

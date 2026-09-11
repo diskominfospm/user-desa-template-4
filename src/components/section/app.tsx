@@ -9,6 +9,7 @@ import Refetch from '../shared/refetch';
 import { Modal, ModalHeader, ModalBody } from 'flowbite-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useFeatureFlags from '@/hooks/settings/useFeatureFlags';
+import { getEnv } from '@/lib/get-runtime-env';
 
 // ─── Types ───
 interface ChildServiceItem {
@@ -210,8 +211,9 @@ function filterServicesByFeatures(
 export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
-  const { data, isLoading, isFetching, refetch, isError } = useSetting(`service-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
-  const { data: appSetting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`app-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+  const { data, isLoading, isFetching, refetch, isError } = useSetting(`service-${villageId}`, {});
+  const { data: appSetting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`app-${villageId}`, {});
   const { isSectionEnabled, pressRelease } = useFeatureFlags();
 
   const rawServices: ServiceItem[] = (Array.isArray(data?.value) ? data.value : []).sort((a: ServiceItem, b: ServiceItem) => (a.order ?? 0) - (b.order ?? 0));

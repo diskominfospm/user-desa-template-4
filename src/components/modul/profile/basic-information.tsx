@@ -6,12 +6,14 @@ import Image from "next/image";
 import useStaticPage from "@/hooks/settings/useStaticPage";
 import RichTextContent from "../../shared/RichTextContent";
 import Refetch from "../../shared/refetch";
+import { getEnv } from "@/lib/get-runtime-env";
 
 
 const BasicInformation = () => {
   
-   const { data: welcomeMessage, isLoading: isWellcomeMessageLoading, isFetching: isWellcomeMessageFetching, refetch: refetchWelcomeMessage, isError: isWellcomeMessageError } = useStaticPage({}, `wellcome-message-${process.env.NEXT_PUBLIC_VILLAGE_ID}`);
-    const { data: villageProgram, isLoading: isvillageProgramLoading, isFetching: isvillageProgramFetching, refetch: refetchVillageProgram, isError: isvillageProgramError } = useStaticPage({}, `village-program-${process.env.NEXT_PUBLIC_VILLAGE_ID}`);
+   const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+   const { data: welcomeMessage, isLoading: isWellcomeMessageLoading, isFetching: isWellcomeMessageFetching, refetch: refetchWelcomeMessage, isError: isWellcomeMessageError } = useStaticPage({}, `wellcome-message-${villageId}`);
+    const { data: villageProgram, isLoading: isvillageProgramLoading, isFetching: isvillageProgramFetching, refetch: refetchVillageProgram, isError: isvillageProgramError } = useStaticPage({}, `village-program-${villageId}`);
 
     return (
         <div className="w-full dark:bg-gray-700 rounded-2xl min-h-[400px] flex flex-col items-start space-y-6">

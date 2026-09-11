@@ -8,6 +8,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { validateAndRedirect } from "@/services/utils/shouldRedirect";
 import { getArticle } from "@/hooks/contents/article/getArticle";
+import { getEnv } from "@/lib/get-runtime-env";
 
 interface DynamicPageProps {
   params: { slug: string };
@@ -24,8 +25,9 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
+    const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
     const logoResponse = await SettingService.getSetting(
-      `logo-${process.env.NEXT_PUBLIC_VILLAGE_ID}`
+      `logo-${villageId}`
     );
     const articleResponse = await ArticleService.getOne(slug ?? "", {
       with: "user,category",

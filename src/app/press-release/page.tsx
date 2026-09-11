@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import useFeatureFlags from '@/hooks/settings/useFeatureFlags'
 import useSetting from '@/hooks/settings/useSettings'
 import { BiPlus } from 'react-icons/bi'
+import { getEnv } from '@/lib/get-runtime-env'
 
 export default function PressReleaseListPage() {
   const router = useRouter();
@@ -25,7 +26,8 @@ export default function PressReleaseListPage() {
     sortBy: 'publishedAt',
   }, categoryId)
 
-  const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`press-release-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+  const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`press-release-${villageId}`, {});
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value)

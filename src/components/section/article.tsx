@@ -4,9 +4,11 @@ import SliderCard from '../shared/sliderArticle';
 import Link from 'next/link';
 import useSetting from '@/hooks/settings/useSettings';
 import Refetch from '../shared/refetch';
+import { getEnv } from '@/lib/get-runtime-env';
 
 export default function ArticleSection() {
-  const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`article-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+  const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`article-${villageId}`, {});
 
   return (
     <section className="relative w-full flex justify-center items-center">

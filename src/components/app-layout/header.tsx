@@ -6,6 +6,7 @@ import Refetch from "../shared/refetch";
 import SearchForm from "../shared/searchForm";
 import useFeatureFlags from "@/hooks/settings/useFeatureFlags";
 import type { MenuItem } from "@/types/menu";
+import { getEnv } from "@/lib/get-runtime-env";
 
 function filterMenusByFeatures(
   menus: MenuItem[],
@@ -34,7 +35,8 @@ function filterMenusByFeatures(
 
 export default function Header() {
 
-  const { data: menu, isLoading, refetch, isFetching, isError } = useSetting(`menu-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+  const { data: menu, isLoading, refetch, isFetching, isError } = useSetting(`menu-${villageId}`, {});
   const { isSectionEnabled, pressRelease } = useFeatureFlags();
 
   const defaultMenu: MenuItem[] = [

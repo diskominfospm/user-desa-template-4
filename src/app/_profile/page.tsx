@@ -6,11 +6,13 @@ import VisiMisi from "@/components/modul/profile/visi-misi";
 import History from "@/components/modul/profile/history";
 import useSetting from "@/hooks/settings/useSettings";
 import Refetch from "@/components/shared/refetch";
+import { getEnv } from "@/lib/get-runtime-env";
 
 
 export default function Home() {
 
-const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`profile-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`profile-${villageId}`, {});
 
 const backgroundStyle = setting?.value?.imageUrl 
     ? { backgroundImage: `url(${setting.value.imageUrl})` }
